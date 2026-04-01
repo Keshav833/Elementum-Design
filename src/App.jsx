@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
 
 const heroPeople = [
@@ -58,6 +58,8 @@ function HighlightLine({ children, viewBox = '0 0 200 12' }) {
 }
 
 function App() {
+  const [menuOpen, setMenuOpen] = useState(false)
+
   useEffect(() => {
     const elements = document.querySelectorAll('.reveal')
 
@@ -78,6 +80,18 @@ function App() {
     return () => observer.disconnect()
   }, [])
 
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth > 900) {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('resize', handleResize)
+
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
   return (
     <div className="page-shell">
       <nav className="site-nav">
@@ -85,15 +99,22 @@ function App() {
           Elementum
         </a>
 
-        <ul className="nav-links">
-          <li><a href="#hero">Home</a></li>
-          <li><a href="#tomorrow">Studio</a></li>
-          <li><a href="#offer">Services</a></li>
-          <li><a href="#footer">Contact</a></li>
-          <li><a href="#testimonial">FAQ&apos;s</a></li>
+        <ul className={`nav-links ${menuOpen ? 'nav-links-open' : ''}`}>
+          <li><a href="#hero" onClick={() => setMenuOpen(false)}>Home</a></li>
+          <li><a href="#tomorrow" onClick={() => setMenuOpen(false)}>Studio</a></li>
+          <li><a href="#offer" onClick={() => setMenuOpen(false)}>Services</a></li>
+          <li><a href="#footer" onClick={() => setMenuOpen(false)}>Contact</a></li>
+          <li><a href="#testimonial" onClick={() => setMenuOpen(false)}>FAQ&apos;s</a></li>
         </ul>
 
-        <button className="hamburger" type="button" aria-label="Open navigation">
+        <button
+          className={`hamburger ${menuOpen ? 'hamburger-open' : ''}`}
+          type="button"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span />
           <span />
           <span />
         </button>
